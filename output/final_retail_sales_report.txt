@@ -1,0 +1,40 @@
+RETAIL SALES ANALYSIS AND PREDICTION REPORT
+==================================================
+
+1. DATASET INFORMATION
+Original records: 541909
+Cleaned records: 524878
+Total sales revenue: 10642110.80
+Total orders: 19960
+
+2. SALES ANALYSIS
+Total sales days: 305
+Average daily revenue: 34892.17
+
+3. MACHINE LEARNING MODEL PERFORMANCE
+Linear Regression MAE: 18722.11
+Linear Regression RMSE: 29091.36
+Linear Regression R2 Score: -0.1581
+
+Random Forest MAE: 18515.34
+Random Forest RMSE: 29219.00
+Random Forest R2 Score: -0.1683
+
+4. TOP 5 COUNTRIES BY REVENUE
+Country
+United Kingdom    9001744.094
+Netherlands        285446.340
+EIRE               283140.520
+Germany            228678.400
+France             209625.370
+
+5. TOP 5 BEST-SELLING PRODUCTS
+Description
+PAPER CRAFT , LITTLE BIRDIE           80995
+MEDIUM CERAMIC TOP STORAGE JAR        78033
+WORLD WAR 2 GLIDERS ASSTD DESIGNS     54951
+JUMBO BAG RED RETROSPOT               48371
+WHITE HANGING HEART T-LIGHT HOLDER    37872
+
+6. CONCLUSION
+Retail sales data was cleaned, analyzed and visualized. Two machine learning models were trained and evaluated using chronological training and testing data.
