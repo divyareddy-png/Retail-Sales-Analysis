@@ -8,17 +8,17 @@ Total sales revenue: 10642110.80
 Total orders: 19960
 
 2. SALES ANALYSIS
-Total sales days: 305
-Average daily revenue: 34892.17
+Total sales days: 374
+Average daily revenue: 28454.84
 
 3. MACHINE LEARNING MODEL PERFORMANCE
-Linear Regression MAE: 18722.11
-Linear Regression RMSE: 29091.36
-Linear Regression R2 Score: -0.1581
+Linear Regression MAE: 16058.76
+Linear Regression RMSE: 24962.45
+Linear Regression R2 Score: 0.3393
 
-Random Forest MAE: 18515.34
-Random Forest RMSE: 29219.00
-Random Forest R2 Score: -0.1683
+Random Forest MAE: 13990.73
+Random Forest RMSE: 23692.10
+Random Forest R2 Score: 0.4049
 
 4. TOP 5 COUNTRIES BY REVENUE
 Country

@@ -253,19 +253,43 @@ print("\nWeekday sales graph saved successfully!")
 # ==========================================
 # 9. PREPARE DATA FOR SALES PREDICTION
 # ==========================================
-
 print("\n========== PREPARING PREDICTION DATA ==========")
 
 # Convert date column
 daily_sales["Date"] = pd.to_datetime(daily_sales["Date"])
+
+# Create a complete calendar date range
+all_dates = pd.date_range(
+    start=daily_sales["Date"].min(),
+    end=daily_sales["Date"].max(),
+    freq="D"
+)
+
+# Include missing dates and fill sales with zero
+daily_sales = (
+    daily_sales.set_index("Date")
+    .reindex(all_dates, fill_value=0)
+)
+
+daily_sales.index.name = "Date"
+daily_sales = daily_sales.reset_index()
 
 # Create date-based features
 daily_sales["Day"] = daily_sales["Date"].dt.day
 daily_sales["Month"] = daily_sales["Date"].dt.month
 daily_sales["Year"] = daily_sales["Date"].dt.year
 daily_sales["DayOfWeek"] = daily_sales["Date"].dt.dayofweek
+# Additional date-based features
+daily_sales["Is_Weekend"] = (
+    daily_sales["DayOfWeek"].isin([5, 6]).astype(int)
+)
 
-# Create previous-day sales features
+daily_sales["Quarter"] = daily_sales["Date"].dt.quarter
+
+daily_sales["WeekOfYear"] = (
+    daily_sales["Date"].dt.isocalendar().week.astype(int)
+)
+# Create actual calendar-day lag features
 daily_sales["Previous_Day_Sales"] = (
     daily_sales["Total_Revenue"].shift(1)
 )
@@ -283,11 +307,8 @@ prediction_data.to_csv(
     index=False
 )
 
-print(prediction_data.head())
-print("\nPrediction Dataset Shape:", prediction_data.shape)
-
-print("\nPrediction dataset saved successfully!")
-print("\nDaily sales data saved successfully!")
+print("Prediction dataset created successfully!")
+print("Total prediction records:", len(prediction_data))
 
 # ==========================================
 # 10. LINEAR REGRESSION SALES PREDICTION
@@ -304,6 +325,9 @@ features = [
     "Month",
     "Year",
     "DayOfWeek",
+    "Is_Weekend",
+    "Quarter",
+    "WeekOfYear",
     "Previous_Day_Sales",
     "Previous_Week_Sales"
 ]
